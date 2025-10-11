@@ -10,8 +10,15 @@ import { environment } from '../../../environments/environment.development';
 export class AuthService {
   constructor(private http:HttpClient) { }
 
-  createUser(formData:any){
-    return this.http.post(environment.apiBaseUrl+'/signup',formData);
+  createUser(formData: any) {
+    //WARNING!
+    //default value for Role, Gender, Age, LibraryID?
+    //instead of registration form, there should some other
+    //form to update these details of the user
+    formData.role = "Teacher"
+    formData.gender = "Female"
+    formData.age = 35
+    return this.http.post(environment.apiBaseUrl + '/signup', formData);
   }
     signin(formData:any){
     return this.http.post(environment.apiBaseUrl+'/signin',formData);
@@ -30,5 +37,9 @@ export class AuthService {
 
   deleteToken(){
     localStorage.removeItem(TOKEN_KEY);}
+
+  getClaims(){
+    return JSON.parse(window.atob(this.getToken()!.split('.')[1]))
+  }
 }
 
